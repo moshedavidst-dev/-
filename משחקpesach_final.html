@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>מבצע כספת המצות - פסח</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #2c3e50; color: white; text-align: center; padding: 20px; }
+        .safe-container { max-width: 600px; margin: auto; background: #34495e; padding: 30px; border: 10px solid #95a5a6; border-radius: 20px; box-shadow: 0 0 50px black; }
+        .lock { font-size: 2rem; margin: 10px; padding: 10px; background: #2c3e50; border: 2px solid #f1c40f; display: inline-block; width: 60px; border-radius: 10px; }
+        .unlocked { color: #2ecc71; border-color: #2ecc71; text-shadow: 0 0 10px #2ecc71; }
+        
+        .mission-box { background: white; color: #2c3e50; padding: 20px; border-radius: 15px; margin-top: 20px; min-height: 150px; }
+        .btn { padding: 10px 20px; margin: 5px; background: #e67e22; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background: #d35400; }
+        
+        #final-prize { display: none; font-size: 3rem; animation: glow 1s infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 10px #f1c40f; } to { text-shadow: 0 0 30px #f39c12; } }
+    </style>
+</head>
+<body>
+
+    <div class="safe-container">
+        <h1>🔓 פיצוח כספת הפסח</h1>
+        <div id="locks">
+            <div id="l1" class="lock">?</div>
+            <div id="l2" class="lock">?</div>
+            <div id="l3" class="lock">?</div>
+            <div id="l4" class="lock">?</div>
+        </div>
+
+        <div id="mission-area" class="mission-box">
+            <h3 id="mission-title">משימה 1: מיון חמץ</h3>
+            <p id="mission-desc">כמה מהפריטים הבאים הם <b>חמץ גמור</b>?<br>(וופלים, מצה, פסטה, אורז, פיתה, תפוח אדמה)</p>
+            <input type="number" id="ans-input" placeholder="הקש מספר...">
+            <button class="btn" onclick="checkMission()">בדוק קוד</button>
+        </div>
+
+        <div id="final-prize">✨ מצאת את האפיקומן! ✨<br>💰 אשריך! 💰</div>
+    </div>
+
+<script>
+    let currentMission = 1;
+    const missions = [
+        { title: "משימה 1: מיון חמץ", desc: "כמה מהפריטים הבאים הם <b>חמץ גמור</b>?<br>(וופלים, מצה, פסטה, אורז, פיתה, תפוח אדמה)", code: "3" },
+        { title: "משימה 2: חשבון היין", desc: "אם יש 5 בני משפחה בשולחן, כמה כוסות יין שותים כולם יחד בליל הסדר?", code: "20" },
+        { title: "משימה 3: בדיקת חמץ", desc: "באיזה יום בחודש ניסן בודקים את החמץ בלילה? (הקש רק את המספר)", code: "14" },
+        { title: "משימה 4: זמני היום", desc: "עד איזו שעה מותר לאכול חמץ? (הקש את מספר השעה הזמנית)", code: "4" }
+    ];
+
+    function checkMission() {
+        const input = document.getElementById("ans-input").value;
+        const currentData = missions[currentMission - 1];
+
+        if (input === currentData.code) {
+            document.getElementById("l" + currentMission).innerText = input;
+            document.getElementById("l" + currentMission).classList.add("unlocked");
+            currentMission++;
+            
+            if (currentMission > 4) {
+                document.getElementById("mission-area").style.display = "none";
+                document.getElementById("final-prize").style.display = "block";
+            } else {
+                updateMission();
+            }
+        } else {
+            alert("קוד שגוי! נסה שוב.");
+        }
+        document.getElementById("ans-input").value = "";
+    }
+
+    function updateMission() {
+        const next = missions[currentMission - 1];
+        document.getElementById("mission-title").innerText = next.title;
+        document.getElementById("mission-desc").innerHTML = next.desc;
+    }
+</script>
+</body>
+</html>
